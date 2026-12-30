@@ -1,121 +1,265 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOKOS — Always Online</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOKOS — Your Virtual Number, Your Digital Freedom.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="app">
-<aside class="sidebar">
-  <div class="brand">
-    <h1>NO<span>KOS</span></h1>
-    <p>Always Online</p>
-    <div class="developer">
-      <small>Developed by:</small>
-      <b>Denjie cinta koyuki ♡</b>
-    </div>
+<!-- LOADING SCREEN -->
+<div id="loader" class="loader">
+  <div class="loader-mascot">
+    <img src="4339ba2b-53b6-4380-9a2f-c91b583fe39e.jpeg" alt="Maskot">
   </div>
-
-  <nav>
-    <a class="active" href="#home">⌂ Beranda</a>
-    <a href="#countries">▤ Daftar Nomor</a>
-    <a href="#countries">◎ Negara</a>
-    <a href="#history">◷ Riwayat</a>
-    <a href="#features">⚒ Tools</a>
-    <a href="#support">? Bantuan</a>
-  </nav>
-
-  <div class="premium">
-    <h3>◇ NOKOS Premium</h3>
-    <p>Akses fitur premium NOKOS.</p>
-    <a href="#support" class="btn">Upgrade Sekarang</a>
-  </div>
-</aside>
-
-<main id="home">
-<header class="topbar">
-  <input id="search" placeholder="Cari negara...">
-  <a href="#support" class="btn">Login</a>
-</header>
-
-<section class="hero">
-  <div class="hero-content">
-    <h1>NO<span>KOS</span></h1>
-    <h2>Nomor Kosong Berkualitas dari Seluruh Dunia.</h2>
-    <p>Dapatkan nomor virtual dengan cepat dan mudah.</p>
-    <a href="#countries" class="btn">Mulai Sekarang →</a>
-  </div>
-  <div class="hero-character"></div>
-</section>
-
-<section class="stats">
-  <div><h2>12.580+</h2><p>Nomor Tersedia</p></div>
-  <div><h2>50+</h2><p>Negara</p></div>
-  <div><h2>99.9%</h2><p>Uptime</p></div>
-</section>
-
-<section class="content">
-  <div class="panel" id="countries">
-    <h2>◎ Daftar Negara</h2>
-    <div class="country-grid">
-      <div data-name="indonesia">🇮🇩 Indonesia</div>
-      <div data-name="amerika">🇺🇸 Amerika</div>
-      <div data-name="inggris">🇬🇧 Inggris</div>
-      <div data-name="jerman">🇩🇪 Jerman</div>
-      <div data-name="kanada">🇨🇦 Kanada</div>
-      <div data-name="australia">🇦🇺 Australia</div>
-      <div data-name="rusia">🇷🇺 Rusia</div>
-      <div data-name="prancis">🇫🇷 Prancis</div>
-      <div data-name="jepang">🇯🇵 Jepang</div>
-    </div>
-  </div>
-
-  <div class="panel" id="history">
-    <h2>★ Nomor Terbaru (Demo)</h2>
-    <div class="number-row">
-      🇺🇸 +1 555-010-1020
-      <button class="copy" data-copy="+1 555-010-1020">Salin</button>
-    </div>
-    <div class="number-row">
-      🇬🇧 +44 7700-900123
-      <button class="copy" data-copy="+44 7700-900123">Salin</button>
-    </div>
-    <div class="number-row">
-      🇮🇩 +62 800-0000-0000
-      <button class="copy" data-copy="+62 800-0000-0000">Salin</button>
-    </div>
-  </div>
-</section>
-
-<section class="features" id="features">
-  <div>⚡ <h3>Proses Cepat</h3></div>
-  <div>⬡ <h3>Aman & Terpercaya</h3></div>
-  <div>♧ <h3>Support 24/7</h3></div>
-  <div>◇ <h3>Kualitas Terbaik</h3></div>
-</section>
-
-<section class="support" id="support">
-  <div class="panel">
-    <h2>Informasi Pembayaran</h2>
-    <h3>085794300625</h3>
-    <button class="copy" data-copy="085794300625">Salin Nomor</button>
-  </div>
-
-  <div class="panel">
-    <h2>Customer Service</h2>
-    <h3>085794300625</h3>
-    <a class="btn" href="https://wa.me/6285794300625" target="_blank" rel="noopener">Hubungi CS</a>
-  </div>
-</section>
-
-<footer>© 2026 NOKOS — Developed by Denjie cinta koyuki ♡</footer>
-</main>
+  <div class="loader-brand">NOKOS</div>
+  <div class="loader-spinner"></div>
 </div>
 
+<!-- LANDING PAGE -->
+<div id="landing" class="landing">
+  <nav class="lnav">
+    <div class="lnav-brand">NOKOS</div>
+    <div class="lnav-links">
+      <a href="#beranda">Beranda</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#harga">Harga</a>
+      <a href="#faq">FAQ</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+    <button class="lnav-login" id="btnLoginNav">Login Google</button>
+  </nav>
+
+  <section id="beranda" class="hero">
+    <div class="hero-text">
+      <div class="badge">✦ YOUR DIGITAL FREEDOM</div>
+      <h1>NOKOS — Nomor Virtual untuk <span class="grad">Verifikasi Online</span></h1>
+      <p>Your Virtual Number, Your Digital Freedom. Beli nomor OTP dari berbagai negara dengan cepat, aman, dan terpercaya.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" id="btnMulai">Mulai Sekarang</button>
+        <a href="#layanan" class="btn-ghost">Pelajari Lebih Lanjut</a>
+      </div>
+    </div>
+    <div class="hero-mascot">
+      <img src="4339ba2b-53b6-4380-9a2f-c91b583fe39e.jpeg" alt="Maskot NOKOS">
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feat">
+      <div class="feat-ic">⚡</div>
+      <b>Proses Cepat</b>
+      <span>OTP masuk rata-rata di bawah 30 detik.</span>
+    </div>
+    <div class="feat">
+      <div class="feat-ic">🛡</div>
+      <b>Aman & Terpercaya</b>
+      <span>Data pengguna terlindungi dengan aman.</span>
+    </div>
+    <div class="feat">
+      <div class="feat-ic">☎</div>
+      <b>Support 24/7</b>
+      <span>Admin siap membantu kapan saja.</span>
+    </div>
+    <div class="feat">
+      <div class="feat-ic">💎</div>
+      <b>Kualitas Terbaik</b>
+      <span>Nomor aktif dan stabil untuk verifikasi.</span>
+    </div>
+  </section>
+
+  <section id="layanan" class="section">
+    <h2>Layanan Populer</h2>
+    <div class="layanan-grid">
+      <div class="layanan-card">WhatsApp <small>Rp 7.000</small></div>
+      <div class="layanan-card">Shopee <small>Rp 7.000</small></div>
+      <div class="layanan-card">Telegram <small>Rp 11.000</small></div>
+      <div class="layanan-card">Tokopedia <small>Rp 7.000</small></div>
+      <div class="layanan-card">Lazada <small>Rp 7.000</small></div>
+      <div class="layanan-card">TikTok <small>Rp 7.000</small></div>
+    </div>
+  </section>
+
+  <section id="harga" class="section">
+    <h2>Harga</h2>
+    <div class="harga-grid">
+      <div class="harga-card">
+        <b>Indonesia</b>
+        <div class="harga-num">Rp 7.000</div>
+        <span>Telkomsel · Tri · By.U</span>
+      </div>
+      <div class="harga-card">
+        <b>Luar Negeri</b>
+        <div class="harga-num">Rp 11.000</div>
+        <span>US · Jepang · Thailand · SGP · Malaysia · Korea</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <h2>FAQ</h2>
+    <details class="faq-item"><summary>Bagaimana cara beli nomor?</summary><p>Login Google → top up saldo → pilih negara & layanan → beli.</p></details>
+    <details class="faq-item"><summary>Berapa lama OTP masuk?</summary><p>Rata-rata 10–30 detik setelah pembelian berhasil.</p></details>
+    <details class="faq-item"><summary>Metode pembayaran apa saja?</summary><p>Transfer DANA ke 085794300625 lalu verifikasi via admin.</p></details>
+  </section>
+
+  <footer id="kontak" class="lfooter">
+    <div class="lfooter-brand">NOKOS</div>
+    <div>Your Virtual Number, Your Digital Freedom.</div>
+    <div class="lfooter-dev">Developed by Denjie — Suaminya Koyuki ♡</div>
+    <a href="https://wa.me/6285794300625" class="wa-link" target="_blank">WhatsApp Admin: 085794300625</a>
+  </footer>
+</div>
+
+<!-- LOGIN PAGE (muncul saat belum login & mau beli) -->
+<div id="loginPage" class="login-page">
+  <div class="login-card">
+    <img src="4339ba2b-53b6-4380-9a2f-c91b583fe39e.jpeg" alt="Maskot" class="login-mascot">
+    <h2>Login ke NOKOS</h2>
+    <p>Login dengan akun Google untuk membeli nomor OTP.</p>
+    <button class="btn-google" id="btnGoogle">
+      <span class="g-icon">G</span> Lanjutkan dengan Google
+    </button>
+    <button class="btn-ghost" id="btnBackToLanding">← Kembali ke Beranda</button>
+  </div>
+</div>
+
+<!-- DASHBOARD APP -->
+<div id="dashboard" class="dashboard">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <div class="sb-logo">N</div>
+      <div>
+        <b>NOKOS</b>
+        <small>Always Online</small>
+      </div>
+    </div>
+    <div class="sb-user">
+      <img id="userAvatar" src="" alt="avatar">
+      <div>
+        <b id="userName">-</b>
+        <small id="userEmail">-</small>
+      </div>
+    </div>
+    <nav class="sb-nav">
+      <a data-page="dashboard" class="sb-link active">▦ Dashboard</a>
+      <a data-page="beli" class="sb-link">☎ Beli Nomor</a>
+      <a data-page="pesanan" class="sb-link">🧾 Pesanan Saya</a>
+      <a data-page="saldo" class="sb-link">💰 Saldo</a>
+      <a data-page="topup" class="sb-link">📥 Top Up</a>
+      <a data-page="riwayat" class="sb-link">⏱ Riwayat Transaksi</a>
+      <a data-page="bantuan" class="sb-link">🎧 Bantuan</a>
+      <a data-page="komplain" class="sb-link">💬 Komplain</a>
+      <a data-page="pengaturan" class="sb-link">⚙ Pengaturan</a>
+      <a id="btnLogout" class="sb-link sb-logout">⎋ Logout</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <!-- DASHBOARD PAGE -->
+    <section class="page active" id="page-dashboard">
+      <h1>Dashboard</h1>
+      <div class="stat-grid">
+        <div class="stat-card"><span>Saldo</span><b id="statSaldo">Rp 0</b></div>
+        <div class="stat-card"><span>Total Transaksi</span><b id="statTrx">0</b></div>
+        <div class="stat-card"><span>Nomor Aktif</span><b id="statAktif">0</b></div>
+      </div>
+      <div class="quick-actions">
+        <button class="btn-primary" data-go="topup">Top Up</button>
+        <button class="btn-primary" data-go="beli">Beli Nomor</button>
+      </div>
+    </section>
+
+    <!-- BELI NOMOR -->
+    <section class="page" id="page-beli">
+      <h1>Beli Nomor</h1>
+      <div class="filter-row">
+        <input type="text" id="searchProduct" placeholder="Cari layanan / negara...">
+        <select id="filterCountry">
+          <option value="">Semua Negara</option>
+        </select>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- PESANAN -->
+    <section class="page" id="page-pesanan">
+      <h1>Pesanan Saya</h1>
+      <div id="orderList" class="list"></div>
+    </section>
+
+    <!-- SALDO -->
+    <section class="page" id="page-saldo">
+      <h1>Saldo</h1>
+      <div class="saldo-box">
+        <span>Saldo Anda</span>
+        <b id="saldoBig">Rp 0</b>
+        <button class="btn-primary" data-go="topup">Top Up</button>
+      </div>
+    </section>
+
+    <!-- TOP UP -->
+    <section class="page" id="page-topup">
+      <h1>Top Up Saldo</h1>
+      <div class="topup-box">
+        <p>Transfer ke DANA <b>085794300625</b> lalu isi form di bawah.</p>
+        <label>Nominal</label>
+        <input type="number" id="topupAmount" placeholder="contoh: 10000">
+        <label>Kode Referensi / Bukti</label>
+        <input type="text" id="topupRef" placeholder="opsional">
+        <button class="btn-primary" id="btnTopupSubmit">Ajukan Top Up</button>
+        <div class="msg" id="topupMsg"></div>
+      </div>
+    </section>
+
+    <!-- RIWAYAT -->
+    <section class="page" id="page-riwayat">
+      <h1>Riwayat Transaksi</h1>
+      <div id="riwayatList" class="list"></div>
+    </section>
+
+    <!-- BANTUAN -->
+    <section class="page" id="page-bantuan">
+      <h1>Bantuan</h1>
+      <div class="card">
+        <p>Hubungi admin via WhatsApp <b>085794300625</b> untuk bantuan top up, pembelian, atau kendala akun.</p>
+        <a href="https://wa.me/6285794300625" target="_blank" class="btn-primary">Chat Admin WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- KOMPLAIN -->
+    <section class="page" id="page-komplain">
+      <h1>Komplain</h1>
+      <div class="card">
+        <label>Subjek</label>
+        <input type="text" id="compSubject" placeholder="misal: OTP tidak masuk">
+        <label>Pesan</label>
+        <textarea id="compMsg" rows="4" placeholder="Jelaskan masalahnya..."></textarea>
+        <button class="btn-primary" id="btnCompSubmit">Kirim Komplain</button>
+        <div class="msg" id="compResult"></div>
+      </div>
+    </section>
+
+    <!-- PENGATURAN -->
+    <section class="page" id="page-pengaturan">
+      <h1>Pengaturan</h1>
+      <div class="card">
+        <div class="set-row"><span>Nama</span><b id="setName">-</b></div>
+        <div class="set-row"><span>Email</span><b id="setEmail">-</b></div>
+        <div class="set-row"><span>Status Akun</span><b class="ok">Aktif</b></div>
+        <button class="btn-ghost" id="btnLogout2">Logout</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- WhatsApp admin floating -->
+<a href="https://wa.me/6285794300625?text=Halo%20Admin%20NOKOS" target="_blank" class="wa-float">💬</a>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
 </body>
 </html>
