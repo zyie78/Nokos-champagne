@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOKOS — Always Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">N</div>
+      <div>
+        <div class="brand-name">NOKOS</div>
+        <div class="brand-tag">Always Online</div>
+        <div class="brand-dev">Developed by: Denjie cinta koyuki ♡</div>
+      </div>
+    </div>
+
+    <nav class="menu">
+      <a class="menu-item active" href="#"><span class="ic">⌂</span> Beranda</a>
+      <a class="menu-item" href="#"><span class="ic">▤</span> Daftar Nomor</a>
+      <a class="menu-item" href="#"><span class="ic">◎</span> Negara</a>
+      <a class="menu-item" href="#"><span class="ic">⟲</span> Riwayat</a>
+      <a class="menu-item" href="#"><span class="ic">⚙</span> Tools</a>
+      <a class="menu-item" href="#"><span class="ic">❖</span> Tentang</a>
+      <a class="menu-item" href="#"><span class="ic">?</span> Bantuan</a>
+    </nav>
+
+    <div class="premium-card">
+      <div class="premium-title">NOKOS Premium</div>
+      <div class="premium-desc">Akses nomor eksklusif, prioritas OTP, dan dukungan penuh 24/7.</div>
+      <button class="premium-btn">Upgrade</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <header class="topbar">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <div class="search">
+        <span class="search-ic">⌕</span>
+        <input type="text" placeholder="Cari nomor, negara, atau layanan...">
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" title="Tema">◐</button>
+        <button class="login-btn">Login</button>
+      </div>
+    </header>
+
+    <!-- HERO + STATISTIK -->
+    <section class="hero-wrap">
+
+      <div class="hero">
+        <!-- ornamen background -->
+        <div class="hero-bg">
+          <svg class="silhouette" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+            <path d="M200 30 C120 30 90 120 95 200 C60 230 50 330 80 420 C100 470 150 480 200 480 C250 480 300 470 320 420 C350 330 340 230 305 200 C310 120 280 30 200 30Z" fill="#D8BFA5" opacity=".07"/>
+          </svg>
+          <div class="chain"></div>
+          <div class="chain chain2"></div>
+          <div class="butterfly b1">🦋</div>
+          <div class="butterfly b2">🦋</div>
+          <div class="butterfly b3">🦋</div>
+        </div>
+
+        <!-- karakter anime blonde kepang samping (SVG) -->
+        <svg class="character" viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F7E4B0"/>
+              <stop offset="1" stop-color="#D8BFA5"/>
+            </linearGradient>
+            <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3A2F25"/>
+              <stop offset="1" stop-color="#1A1512"/>
+            </linearGradient>
+            <radialGradient id="glow" cx="50%" cy="40%" r="60%">
+              <stop offset="0" stop-color="#D8BFA5" stop-opacity=".35"/>
+              <stop offset="1" stop-color="#D8BFA5" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <circle cx="150" cy="150" r="140" fill="url(#glow)"/>
+
+          <!-- badan / dress -->
+          <path d="M95 260 Q150 220 205 260 L225 400 Q150 420 75 400 Z" fill="url(#dress)" stroke="#493B30" stroke-width="2"/>
+          <!-- leher -->
+          <rect x="138" y="205" width="24" height="40" rx="10" fill="#F3D9B8"/>
+          <!-- kepala -->
+          <ellipse cx="150" cy="150" rx="58" ry="68" fill="#F7E2C2" stroke="#493B30" stroke-width="2"/>
+          <!-- rambut belakang -->
+          <path d="M88 140 Q80 60 150 55 Q220 60 212 140 Q225 190 210 230 Q180 210 180 160 L120 160 Q120 210 90 230 Q75 190 88 140Z" fill="url(#hair)" stroke="#493B30" stroke-width="2"/>
+          <!-- poni -->
+          <path d="M100 120 Q120 70 150 72 Q180 70 200 120 Q170 100 150 100 Q130 100 100 120Z" fill="url(#hair)" stroke="#493B30" stroke-width="2"/>
+          <!-- kepang samping kiri -->
+          <path d="M95 160 Q80 220 95 280 Q105 300 115 280 Q110 220 110 165 Z" fill="url(#hair)" stroke="#493B30" stroke-width="2"/>
+          <circle cx="103" cy="240" r="6" fill="#D8BFA5" stroke="#493B30"/>
+          <circle cx="100" cy="262" r="6" fill="#D8BFA5" stroke="#493B30"/>
+          <!-- mata -->
+          <ellipse cx="128" cy="150" rx="8" ry="11" fill="#2A211B"/>
+          <ellipse cx="172" cy="150" rx="8" ry="11" fill="#2A211B"/>
+          <circle cx="131" cy="146" r="2.5" fill="#fff"/>
+          <circle cx="175" cy="146" r="2.5" fill="#fff"/>
+          <!-- senyum -->
+          <path d="M140 178 Q150 186 160 178" stroke="#8B5E4A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- aksesoris kupu-kupu -->
+          <text x="200" y="120" font-size="22">🦋</text>
+        </svg>
+
+        <!-- teks hero -->
+        <div class="hero-content">
+          <div class="hero-badge">✦ BLACK CHAMPAGNE EDITION</div>
+          <h1 class="hero-title">NOKOS</h1>
+          <div class="hero-sub">Nomor Kosong Berkualitas dari Seluruh Dunia.</div>
+          <p class="hero-desc">Dapatkan nomor virtual dengan cepat dan mudah. Verifikasi akun tanpa batas, selalu online, selalu siap.</p>
+          <button class="hero-btn">Mulai Sekarang →</button>
+        </div>
+      </div>
+
+      <!-- STATISTIK -->
+      <div class="stats">
+        <div class="stat-head">
+          <div>
+            <div class="stat-title">Statistik</div>
+            <div class="stat-sub">Real-time network</div>
+          </div>
+          <div class="stat-live"><span class="live-dot"></span>Live</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-num" id="sNum">12.480</div>
+            <div class="stat-lbl">Nomor Tersedia</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="sCountry">46</div>
+            <div class="stat-lbl">Negara</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="sUp">99.9%</div>
+            <div class="stat-lbl">Uptime</div>
+          </div>
+        </div>
+
+        <svg class="chart" viewBox="0 0 300 90" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#D8BFA5" stop-opacity=".35"/>
+              <stop offset="1" stop-color="#D8BFA5" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 70 L40 55 L80 62 L120 40 L160 48 L200 28 L240 35 L280 18 L300 22 L300 90 L0 90 Z" fill="url(#cg)"/>
+          <path d="M0 70 L40 55 L80 62 L120 40 L160 48 L200 28 L240 35 L280 18 L300 22" fill="none" stroke="#D8BFA5" stroke-width="2"/>
+        </svg>
+      </div>
+
+    </section>
+
+    <!-- NEGARA -->
+    <section class="block">
+      <div class="block-head">
+        <h2>Pilih Negara</h2>
+        <span class="block-more">Lihat semua →</span>
+      </div>
+      <div class="country-grid" id="countryGrid"></div>
+    </section>
+
+    <!-- NOMOR TERBARU -->
+    <section class="block">
+      <div class="block-head">
+        <h2>Nomor Terbaru</h2>
+        <span class="block-more">Refresh ⟳</span>
+      </div>
+      <div class="number-list" id="numberList"></div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="block features">
+      <div class="feature-card">
+        <div class="feature-ic">⚡</div>
+        <div class="feature-title">Proses Cepat</div>
+        <div class="feature-desc">OTP masuk rata-rata di bawah 30 detik.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-ic">🛡</div>
+        <div class="feature-title">Aman & Terpercaya</div>
+        <div class="feature-desc">Enkripsi penuh dan server terproteksi.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-ic">☎</div>
+        <div class="feature-title">Support 24/7</div>
+        <div class="feature-desc">Tim CS siap membantu kapan pun.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-ic">✦</div>
+        <div class="feature-title">Kualitas Terbaik</div>
+        <div class="feature-desc">Nomor premium dari operator pilihan.</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>NOKOS — Always Online</div>
+      <div class="footer-dev">Developed by: Denjie cinta koyuki ♡</div>
+    </footer>
+
+  </main>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
