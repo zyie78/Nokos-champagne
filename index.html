@@ -4,13 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NOKOS — Your Virtual Number, Your Digital Freedom.</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- LOADING SCREEN -->
 <div id="loader" class="loader">
   <div class="loader-mascot">
     <img src="4339ba2b-53b6-4380-9a2f-c91b583fe39e.jpeg" alt="Maskot">
@@ -19,7 +17,6 @@
   <div class="loader-spinner"></div>
 </div>
 
-<!-- LANDING PAGE -->
 <div id="landing" class="landing">
   <nav class="lnav">
     <div class="lnav-brand">NOKOS</div>
@@ -49,26 +46,10 @@
   </section>
 
   <section class="features">
-    <div class="feat">
-      <div class="feat-ic">⚡</div>
-      <b>Proses Cepat</b>
-      <span>OTP masuk rata-rata di bawah 30 detik.</span>
-    </div>
-    <div class="feat">
-      <div class="feat-ic">🛡</div>
-      <b>Aman & Terpercaya</b>
-      <span>Data pengguna terlindungi dengan aman.</span>
-    </div>
-    <div class="feat">
-      <div class="feat-ic">☎</div>
-      <b>Support 24/7</b>
-      <span>Admin siap membantu kapan saja.</span>
-    </div>
-    <div class="feat">
-      <div class="feat-ic">💎</div>
-      <b>Kualitas Terbaik</b>
-      <span>Nomor aktif dan stabil untuk verifikasi.</span>
-    </div>
+    <div class="feat"><div class="feat-ic">⚡</div><b>Proses Cepat</b><span>OTP masuk rata-rata di bawah 30 detik.</span></div>
+    <div class="feat"><div class="feat-ic">🛡</div><b>Aman & Terpercaya</b><span>Data pengguna terlindungi dengan aman.</span></div>
+    <div class="feat"><div class="feat-ic">☎</div><b>Support 24/7</b><span>Admin siap membantu kapan saja.</span></div>
+    <div class="feat"><div class="feat-ic">💎</div><b>Kualitas Terbaik</b><span>Nomor aktif dan stabil untuk verifikasi.</span></div>
   </section>
 
   <section id="layanan" class="section">
@@ -86,16 +67,8 @@
   <section id="harga" class="section">
     <h2>Harga</h2>
     <div class="harga-grid">
-      <div class="harga-card">
-        <b>Indonesia</b>
-        <div class="harga-num">Rp 7.000</div>
-        <span>Telkomsel · Tri · By.U</span>
-      </div>
-      <div class="harga-card">
-        <b>Luar Negeri</b>
-        <div class="harga-num">Rp 11.000</div>
-        <span>US · Jepang · Thailand · SGP · Malaysia · Korea</span>
-      </div>
+      <div class="harga-card"><b>Indonesia</b><div class="harga-num">Rp 7.000</div><span>Telkomsel · Tri · By.U</span></div>
+      <div class="harga-card"><b>Luar Negeri</b><div class="harga-num">Rp 11.000</div><span>US · Jepang · Thailand · SGP · Malaysia · Korea</span></div>
     </div>
   </section>
 
@@ -114,28 +87,23 @@
   </footer>
 </div>
 
-<!-- LOGIN PAGE (muncul saat belum login & mau beli) -->
 <div id="loginPage" class="login-page">
   <div class="login-card">
     <img src="4339ba2b-53b6-4380-9a2f-c91b583fe39e.jpeg" alt="Maskot" class="login-mascot">
     <h2>Login ke NOKOS</h2>
     <p>Login dengan akun Google untuk membeli nomor OTP.</p>
-    <button class="btn-google" id="btnGoogle">
-      <span class="g-icon">G</span> Lanjutkan dengan Google
-    </button>
+    <button class="btn-google" id="btnGoogle"><span class="g-icon">G</span> Lanjutkan dengan Google</button>
     <button class="btn-ghost" id="btnBackToLanding">← Kembali ke Beranda</button>
   </div>
 </div>
 
-<!-- DASHBOARD APP -->
 <div id="dashboard" class="dashboard">
+  <button onclick="toggleSidebar()" class="burger">☰</button>
+
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
       <div class="sb-logo">N</div>
-      <div>
-        <b>NOKOS</b>
-        <small>Always Online</small>
-      </div>
+      <div><b>NOKOS</b><small>Always Online</small></div>
     </div>
     <div class="sb-user">
       <img id="userAvatar" src="" alt="avatar">
@@ -159,7 +127,6 @@
   </aside>
 
   <main class="content">
-    <!-- DASHBOARD PAGE -->
     <section class="page active" id="page-dashboard">
       <h1>Dashboard</h1>
       <div class="stat-grid">
@@ -173,25 +140,20 @@
       </div>
     </section>
 
-    <!-- BELI NOMOR -->
     <section class="page" id="page-beli">
       <h1>Beli Nomor</h1>
       <div class="filter-row">
         <input type="text" id="searchProduct" placeholder="Cari layanan / negara...">
-        <select id="filterCountry">
-          <option value="">Semua Negara</option>
-        </select>
+        <select id="filterCountry"><option value="">Semua Negara</option></select>
       </div>
       <div class="product-grid" id="productGrid"></div>
     </section>
 
-    <!-- PESANAN -->
     <section class="page" id="page-pesanan">
       <h1>Pesanan Saya</h1>
       <div id="orderList" class="list"></div>
     </section>
 
-    <!-- SALDO -->
     <section class="page" id="page-saldo">
       <h1>Saldo</h1>
       <div class="saldo-box">
@@ -201,7 +163,6 @@
       </div>
     </section>
 
-    <!-- TOP UP -->
     <section class="page" id="page-topup">
       <h1>Top Up Saldo</h1>
       <div class="topup-box">
@@ -215,13 +176,11 @@
       </div>
     </section>
 
-    <!-- RIWAYAT -->
     <section class="page" id="page-riwayat">
       <h1>Riwayat Transaksi</h1>
       <div id="riwayatList" class="list"></div>
     </section>
 
-    <!-- BANTUAN -->
     <section class="page" id="page-bantuan">
       <h1>Bantuan</h1>
       <div class="card">
@@ -230,7 +189,6 @@
       </div>
     </section>
 
-    <!-- KOMPLAIN -->
     <section class="page" id="page-komplain">
       <h1>Komplain</h1>
       <div class="card">
@@ -243,7 +201,6 @@
       </div>
     </section>
 
-    <!-- PENGATURAN -->
     <section class="page" id="page-pengaturan">
       <h1>Pengaturan</h1>
       <div class="card">
@@ -256,7 +213,6 @@
   </main>
 </div>
 
-<!-- WhatsApp admin floating -->
 <a href="https://wa.me/6285794300625?text=Halo%20Admin%20NOKOS" target="_blank" class="wa-float">💬</a>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
