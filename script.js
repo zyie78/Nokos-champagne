@@ -1,39 +1,36 @@
 /* =========================================================
    NOKOS — script.js
-   Supabase SDK + Google OAuth + Semua Logika Fitur
+   Project: vozvxispivcjqksdmjgi.supabase.co
 ========================================================= */
 
-const SUPABASE_URL = "https://tobgwmdulctucigeciks.supabase.co";
-const SUPABASE_KEY = "sb_publishable_S--L6y_bvzYTVlPU3S5wdw_VlyiShq_";
+const SUPABASE_URL = "https://vozvxispivcjqksdmjgi.supabase.co";
+const SUPABASE_KEY = "sb_publishable_huX1OQ6NktQnqYgdptoGtQ_DoUbjlMq";
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
 let currentUser = null;
 let products = [];
 
-/* ================= UTIL ================= */
 const $ = (id) => document.getElementById(id);
 const rupiah = (n) => "Rp " + Number(n).toLocaleString("id-ID");
 
-function showPage(pageId) {
+function showPage(id){
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-  const pg = $("page-" + pageId);
+  const pg = $("page-" + id);
   if (pg) pg.classList.add("active");
   document.querySelectorAll(".sb-link").forEach(l => {
-    l.classList.toggle("active", l.dataset.page === pageId);
+    l.classList.toggle("active", l.dataset.page === id);
   });
 }
 
-function showLoader(show) {
+function showLoader(show){
   const l = $("loader");
   if (!l) return;
   l.classList.toggle("hide", !show);
 }
 
-/* ================= INIT ================= */
-async function init() {
+async function init(){
   const { data } = await sb.auth.getSession();
-  if (data?.session?.user) {
+  if (data?.session?.user){
     currentUser = data.session.user;
     await loadProfile();
     goToDashboard();
@@ -43,27 +40,26 @@ async function init() {
   setTimeout(() => showLoader(false), 600);
 }
 
-function goToLanding() {
+function goToLanding(){
   $("landing").style.display = "block";
   $("loginPage").style.display = "none";
   $("dashboard").style.display = "none";
 }
 
-function goToLogin() {
+function goToLogin(){
   $("landing").style.display = "none";
   $("loginPage").style.display = "flex";
   $("dashboard").style.display = "none";
 }
 
-function goToDashboard() {
+function goToDashboard(){
   $("landing").style.display = "none";
   $("loginPage").style.display = "none";
   $("dashboard").style.display = "flex";
   showPage("dashboard");
 }
 
-/* ================= AUTH ================= */
-async function loginGoogle() {
+async function loginGoogle(){
   const { error } = await sb.auth.signInWithOAuth({
     provider: "google",
     options: {
@@ -73,44 +69,43 @@ async function loginGoogle() {
   if (error) alert("Gagal login: " + error.message);
 }
 
-async function logout() {
+async function logout(){
   await sb.auth.signOut();
   currentUser = null;
   location.reload();
 }
 
-/* ================= PROFILE ================= */
-async function loadProfile() {
-  const { data, error } = await sb
-    .from("users")
-    .select("*")
-    .eq("email", currentUser.email)
-    .maybeSingle();
+async function getUserId(){
+  if (!currentUser) return null;
+  const { data } = await sb.from("users")
+    .select("id").eq("email", currentUser.email).maybeSingle();
+  return data?.id;
+}
 
-  if (error) { console.error(error); return; }
+async function loadProfile(){
+  const { data } = await sb.from("users")
+    .select("*").eq("email", currentUser.email).maybeSingle();
 
-  // kalau belum ada di DB, insert otomatis
   let profile = data;
-  if (!profile) {
-    const { data: inserted } = await sb.from("users").insert({
+  if (!profile){
+    const { data: ins } = await sb.from("users").insert({
       email: currentUser.email,
       name: currentUser.user_metadata?.full_name || currentUser.email.split("@")[0],
       avatar_url: currentUser.user_metadata?.avatar_url || "",
       role: "user",
       balance: 0
     }).select().single();
-    profile = inserted;
+    profile = ins;
   }
+  if (!profile) return;
 
-  // update UI
-  $("userName").textContent = profile.name || "-";
-  $("userEmail").textContent = profile.email || "-";
-  $("userAvatar").src = profile.avatar_url || "https://via.placeholder.com/40";
-
-  $("statSaldo").textContent = rupiah(profile.balance || 0);
-  $("saldoBig").textContent = rupiah(profile.balance || 0);
-  $("setName").textContent = profile.name || "-";
-  $("setEmail").textContent = profile.email || "-";
+  if ($("userName")) $("userName").textContent = profile.name || "-";
+  if ($("userEmail")) $("userEmail").textContent = profile.email || "-";
+  if ($("userAvatar")) $("userAvatar").src = profile.avatar_url || "https://via.placeholder.com/40";
+  if ($("statSaldo")) $("statSaldo").textContent = rupiah(profile.balance || 0);
+  if ($("saldoBig")) $("saldoBig").textContent = rupiah(profile.balance || 0);
+  if ($("setName")) $("setName").textContent = profile.name || "-";
+  if ($("setEmail")) $("setEmail").textContent = profile.email || "-";
 
   await loadStats();
   await loadProducts();
@@ -118,38 +113,28 @@ async function loadProfile() {
   await loadRiwayat();
 }
 
-async function loadStats() {
+async function loadStats(){
   const uid = await getUserId();
   if (!uid) return;
 
   const { count: trx } = await sb.from("orders")
-    .select("*", { count: "exact", head: true })
-    .eq("user_id", uid);
+    .select("*", { count: "exact", head: true }).eq("user_id", uid);
 
   const { data: active } = await sb.from("orders")
     .select("*").eq("user_id", uid).eq("status", "waiting_otp");
 
-  $("statTrx").textContent = trx ?? 0;
-  $("statAktif").textContent = active?.length ?? 0;
+  if ($("statTrx")) $("statTrx").textContent = trx ?? 0;
+  if ($("statAktif")) $("statAktif").textContent = active?.length ?? 0;
 }
 
-async function getUserId() {
-  if (!currentUser) return null;
-  const { data } = await sb.from("users")
-    .select("id").eq("email", currentUser.email).maybeSingle();
-  return data?.id;
-}
-
-/* ================= PRODUCTS ================= */
-async function loadProducts() {
-  const { data, error } = await sb.from("products").select("*").eq("active", true);
-  if (error) { console.error(error); return; }
+async function loadProducts(){
+  const { data } = await sb.from("products").select("*").eq("active", true);
   products = data || [];
   renderProducts();
   renderCountryFilter();
 }
 
-function renderCountryFilter() {
+function renderCountryFilter(){
   const sel = $("filterCountry");
   if (!sel) return;
   const countries = [...new Set(products.map(p => p.country))];
@@ -157,7 +142,7 @@ function renderCountryFilter() {
     countries.map(c => `<option value="${c}">${c}</option>`).join("");
 }
 
-function renderProducts() {
+function renderProducts(){
   const grid = $("productGrid");
   if (!grid) return;
   const search = ($("searchProduct")?.value || "").toLowerCase();
@@ -171,7 +156,7 @@ function renderProducts() {
     return okSearch && okCountry;
   });
 
-  if (!filtered.length) {
+  if (!filtered.length){
     grid.innerHTML = '<p style="color:#a59bc0;font-size:12px">Belum ada produk.</p>';
     return;
   }
@@ -188,25 +173,24 @@ function renderProducts() {
   `).join("");
 }
 
-async function buyProduct(productId) {
+async function buyProduct(productId){
   const uid = await getUserId();
-  if (!uid) { alert("Login dulu"); return; }
+  if (!uid){ alert("Login dulu"); return; }
 
   const { data, error } = await sb.rpc("purchase_order", {
     p_user: uid,
     p_product: productId
   });
 
-  if (error) { alert("Error: " + error.message); return; }
-  if (!data.ok) { alert(data.error); return; }
+  if (error){ alert("Error: " + error.message); return; }
+  if (!data.ok){ alert(data.error); return; }
 
   alert("Pembelian berhasil! Order ID: " + data.order_id);
   await loadProfile();
   showPage("pesanan");
 }
 
-/* ================= ORDERS ================= */
-async function loadOrders() {
+async function loadOrders(){
   const uid = await getUserId();
   if (!uid) return;
   const { data } = await sb.from("orders")
@@ -214,7 +198,8 @@ async function loadOrders() {
     .order("created_at", { ascending: false });
   const list = $("orderList");
   if (!list) return;
-  if (!data || !data.length) {
+
+  if (!data || !data.length){
     list.innerHTML = '<p style="color:#a59bc0;font-size:12px">Belum ada pesanan.</p>';
     return;
   }
@@ -229,15 +214,14 @@ async function loadOrders() {
   `).join("");
 }
 
-/* ================= TOPUP ================= */
-async function submitTopup() {
+async function submitTopup(){
   const uid = await getUserId();
-  if (!uid) { alert("Login dulu"); return; }
+  if (!uid){ alert("Login dulu"); return; }
   const amount = Number($("topupAmount").value);
   const ref = $("topupRef").value.trim();
   const msg = $("topupMsg");
 
-  if (!amount || amount < 1000) {
+  if (!amount || amount < 1000){
     msg.textContent = "Nominal minimal Rp 1.000";
     msg.style.color = "#f87171";
     return;
@@ -250,7 +234,7 @@ async function submitTopup() {
     status: "pending"
   });
 
-  if (error) {
+  if (error){
     msg.textContent = "Gagal: " + error.message;
     msg.style.color = "#f87171";
   } else {
@@ -261,8 +245,7 @@ async function submitTopup() {
   }
 }
 
-/* ================= RIWAYAT ================= */
-async function loadRiwayat() {
+async function loadRiwayat(){
   const uid = await getUserId();
   if (!uid) return;
   const { data } = await sb.from("transactions")
@@ -270,7 +253,8 @@ async function loadRiwayat() {
     .order("created_at", { ascending: false });
   const list = $("riwayatList");
   if (!list) return;
-  if (!data || !data.length) {
+
+  if (!data || !data.length){
     list.innerHTML = '<p style="color:#a59bc0;font-size:12px">Belum ada transaksi.</p>';
     return;
   }
@@ -287,15 +271,14 @@ async function loadRiwayat() {
   `).join("");
 }
 
-/* ================= KOMPLAIN ================= */
-async function submitComplaint() {
+async function submitComplaint(){
   const uid = await getUserId();
-  if (!uid) { alert("Login dulu"); return; }
+  if (!uid){ alert("Login dulu"); return; }
   const subject = $("compSubject").value.trim();
   const message = $("compMsg").value.trim();
   const res = $("compResult");
 
-  if (!message) {
+  if (!message){
     res.textContent = "Isi pesan komplain";
     res.style.color = "#f87171";
     return;
@@ -308,7 +291,7 @@ async function submitComplaint() {
     status: "open"
   });
 
-  if (error) {
+  if (error){
     res.textContent = "Gagal kirim: " + error.message;
     res.style.color = "#f87171";
   } else {
@@ -319,9 +302,7 @@ async function submitComplaint() {
   }
 }
 
-/* ================= SIDEBAR & EVENT ================= */
-function bindEvents() {
-  // Login
+function bindEvents(){
   $("btnLoginNav")?.addEventListener("click", goToLogin);
   $("btnMulai")?.addEventListener("click", () => {
     sb.auth.getSession().then(({ data }) => {
@@ -330,40 +311,26 @@ function bindEvents() {
   });
   $("btnGoogle")?.addEventListener("click", loginGoogle);
   $("btnBackToLanding")?.addEventListener("click", goToLanding);
-
-  // Logout
   $("btnLogout")?.addEventListener("click", logout);
   $("btnLogout2")?.addEventListener("click", logout);
-
-  // Sidebar navigation
   document.querySelectorAll(".sb-link[data-page]").forEach(link => {
     link.addEventListener("click", (e) => {
       e.preventDefault();
       showPage(link.dataset.page);
     });
   });
-
-  // Quick actions
   document.querySelectorAll("[data-go]").forEach(el => {
     el.addEventListener("click", () => showPage(el.dataset.go));
   });
-
-  // Topup
   $("btnTopupSubmit")?.addEventListener("click", submitTopup);
-
-  // Komplain
   $("btnCompSubmit")?.addEventListener("click", submitComplaint);
-
-  // Filter produk
   $("searchProduct")?.addEventListener("input", renderProducts);
   $("filterCountry")?.addEventListener("change", renderProducts);
 }
 
-/* ================= START ================= */
 document.addEventListener("DOMContentLoaded", async () => {
   bindEvents();
   await init();
 });
 
-// expose fungsi biar bisa dipanggil dari onclick di HTML
 window.buyProduct = buyProduct;
