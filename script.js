@@ -1,6 +1,13 @@
 const SUPABASE_URL = "https://vozvxispivcjqksdmjgi.supabase.co";
 const SUPABASE_KEY = "sb_publishable_huX1OQ6NktQnqYgdptoGtQ_DoUbjlMq";
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+  auth: {
+    detectSessionInUrl: true,
+    persistSession: true,
+    autoRefreshToken: true
+  }
+});
 
 let currentUser = null, products = [];
 const $ = (id) => document.getElementById(id);
@@ -145,7 +152,6 @@ function bindEvents(){
   $("filterCountry")?.addEventListener("change", renderProducts);
 }
 
-// FIX: load data setiap auth state berubah (login Google)
 sb.auth.onAuthStateChange(async (event, session) => {
   if (session?.user){
     currentUser = session.user;
